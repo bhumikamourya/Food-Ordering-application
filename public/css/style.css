@@ -1,9 +1,53 @@
  :root {
-     --primary: rgb(197, 48, 48);
-     --secondary: #cd8d4e;
-     --dark: #141515;
-     --light: rgb(252, 251, 251);
-     --accent: #ff8a5b;
+     --bg-primary: rgb(197, 48, 48);
+     --bg-secondary: #cd8d4e;
+     --bg-dark: #141515;
+     --bg-light: rgb(252, 251, 251);
+     --bg-accent: #ff8a5b;
+     --heading: #3B3131;
+     --subheading: #4e4c4c;
+     --body-text-color: #5c5c5c;
+     --muted-text-color: #A9A9A9;
+ }
+
+ .heading {
+     color: var(--heading);
+ }
+
+ .subheading {
+     color: var(--subheading);
+ }
+
+ .body-text {
+     color: var(--body-text-color);
+ }
+
+ .muted-text {
+     color: var(--muted-text-color);
+ }
+
+ .primary-color {
+     background-color: var(--bg-primary);
+ }
+
+ .secondary-color {
+     background-color: var(--bg-secondary);
+ }
+
+ .dark-color {
+     background-color: var(--bg-dark);
+ }
+
+ .light-color {
+     background-color: var(--bg-light);
+ }
+
+ .light-text {
+     color: var(--bg-light);
+ }
+
+ .accent-color {
+     background-color: var(--bg-accent);
  }
 
  * {
@@ -11,22 +55,6 @@
      padding: 0;
      box-sizing: border-box;
      font-family: "Agbalumo", system-ui;
- }
-
- body {
-     background-color: var(--light);
- }
-
- /* home page  */
- .home-body {
-     width: 100%;
-     height: 100vh;
-     display: flex;
-     align-items: center;
-     flex-direction: column;
-     background-image: url("https://static.vecteezy.com/system/resources/previews/033/717/710/non_2x/a-sandwich-with-vegetables-and-tomatoes-on-it-ai-generated-free-photo.jpg");
-     background-size: cover;
-     animation: gallery 90s linear infinite ;
  }
 
  @keyframes gallery {
@@ -75,52 +103,59 @@
      }
  }
 
+ /* FRONT PAGE */
+ .home-body {
+     width: 100%;
+     height: 100vh;
+     display: flex;
+     align-items: center;
+     flex-direction: column;
+     background-image: url("https://static.vecteezy.com/system/resources/previews/033/717/710/non_2x/a-sandwich-with-vegetables-and-tomatoes-on-it-ai-generated-free-photo.jpg");
+     background-size: cover;
+     animation: gallery 90s linear infinite;
+ }
+
  .home-header {
      width: 100%;
  }
 
  .text-overlay {
      position: absolute;
-     top:13%;
+     top: 13%;
      left: 2%;
-     color: var(--light);
-
  }
 
  .text {
-     text-shadow: 2px 2px 4px #000000;
-      /* font-family: "Agbalumo", system-ui; */
+     text-shadow: 2px 2px 4px var(--bg-dark);
  }
 
  .skip-btn {
      position: absolute;
      top: 6%;
      left: 91%;
-     background-color: var(--dark);
-     opacity: 0.6;
+     opacity: 0.4;
  }
+
+ .skip-btn:hover {
+     color: var(--bg-light);
+ }
+
  .app-name {
      position: absolute;
      top: 22%;
      left: 20%;
-     color: var(--light);
-     text-shadow: 2px 1px 2px var(--dark);
+     text-shadow: 2px 1px 2px var(--bg-dark);
      font-size: 8rem;
 
  }
 
- .home-main-content {
+ .home-card {
      position: absolute;
      bottom: 5%;
-     color: var(--light);
-     background-color: rgba(41, 43, 44,0.7);
+     background-color: rgba(47, 48, 48, 0.8);
  }
 
- /* .home-main-content{
-     margin-top: 1rem;
- } */
-
- .small-box {
+ .select-box {
      width: 15%;
      height: 2.5rem;
      margin-right: 0.3rem;
@@ -129,29 +164,21 @@
  .number-box {
      margin-left: 0.5rem;
      width: 45.5%;
-     height: 2.5rem;
- }
-
- /* .continue-btn {
-     border-radius: 7.5px 7.5px;
-     margin-top: 15px;
-     width: 22.5rem;
-     height: 2.5rem;
-
-     font-size: 1rem;
-     border: none;
- } */
-
- .gmail-mail-icons img {
-     border-radius: 50%;
-    padding: -2rem;
-     width: 43px;
-     height: 43px;
  }
 
  a {
-     color: #161C2E;
+     color: var(--bg-dark);
      text-decoration: none;
+ }
+
+ .home-icons {
+     padding: 0.5rem;
+ }
+
+ .home-icons:hover {
+     border-radius: 50%;
+     border: 1px solid var(--bg-light);
+     transform: scale(1.3);
  }
 
  /* location page */
@@ -161,8 +188,8 @@
      align-items: center;
  }
 
- /* home-menu styling */
- .home-menu-head {
+ /* home-menu(navbar) styling */
+ .nav-heading {
      width: 100%;
      height: 10vh;
      display: flex;
@@ -170,89 +197,83 @@
      align-items: center;
  }
 
- .home-menu-head h2 {
-     background: linear-gradient(white, var(--primary), rgb(138, 35, 23));
+ .nav-heading h2 {
+     background: linear-gradient(white, var(--bg-primary), rgb(138, 35, 23));
      background-clip: text;
      -webkit-text-fill-color: transparent;
      font-weight: 700;
      font-size: 40px;
  }
 
- .home-menu-head-a a {
-     margin: 0.5rem;
-     color: #161C2E;
+ .nav-heading-a a {
+     /* margin: 0.3rem; */
+     color: var(--body-text-color);
      font-size: 17px;
+     padding: 6px 7px;
  }
 
- .home-menu-head :where(#menu-close-button, #menu-open-button) {
+ .nav-heading :where(#menu-close-button, #menu-open-button) {
      display: none;
  }
 
- .home-menu-head-a a:hover {
-     border-bottom: 2px solid #161C2E;
+ .nav-heading-a a:hover {
+     border-radius: 20px;
+     background-color: var(--bg-light);
  }
 
-
- .home-menu-head-icons i {
+ .nav-icons i {
      padding: 1rem 1rem 1rem 1rem;
      font-size: 22px;
  }
 
- .sign-in-btn {
-     color: var(--primary);
+ .nav-btn {
+     color: var(--bg-primary);
      margin: 1rem;
      border-radius: 20px 20px;
      font-weight: 500;
      padding: 0.4rem 2rem 0.4rem 2rem;
  }
 
- .home-menu-main {
+ .home-container {
      flex-direction: column;
-     /* background-color: pink; */
-
  }
 
- .home-menu-container1 {
+ .menu-card-1 {
      position: relative;
      width: 84%;
-     color: white;
  }
 
- .home-menu-container1 img {
+ .menu-card-1 img {
      width: 100%;
      height: 65vh;
-     margin-top: 2rem;
      border-radius: 20px 20px;
  }
 
- .home-menu-main-content {
+ .menu-card-content {
      position: absolute;
      top: 27%;
      left: 7%;
      font-size: 60px;
  }
 
- .home-menu-main-content-para {
-     color: white;
+ .menu-paragraph {
      position: absolute;
-     top: 65%;
+     top: 60%;
      left: 7%;
      font-size: 15px;
-     text-shadow: 5px 3px 30px #161C2E;
+     text-shadow: 5px 3px 30px var(--subheading);
  }
 
  .view-menu-btn {
      position: absolute;
-     top: 85%;
+     top: 80%;
      left: 7%;
      border-radius: 20px 20px;
-     background-color: var(--primary);
-     color: white;
  }
 
- .home-menu-container2 {
+ .menu-container-2 {
      width: 84%;
-     margin-top: 3rem;
+     margin-top: 6rem;
  }
 
  .menu-container {
@@ -264,7 +285,6 @@
      padding: 1rem 2rem 1rem 2rem;
      text-align: center;
      font-size: 17px;
-     font-weight: 600;
  }
 
  .menu img {
@@ -281,8 +301,7 @@
  }
 
  .menu-item {
-     background-color: white;
-     border: 1px solid rgb(242, 239, 239);
+     border: 1px solid var(--bg-light);
      border-radius: 8px;
      overflow: hidden;
  }
@@ -304,13 +323,11 @@
  }
 
  .item-name {
-     font-weight: bold;
      margin-bottom: 5px;
      font-size: 1.1rem;
  }
 
  .item-description {
-     color: #666;
      font-size: 0.9rem;
      margin-bottom: 10px;
      height: 40px;
@@ -324,14 +341,10 @@
  }
 
  .item-price {
-     font-weight: bold;
-     color: var(--dark);
      font-size: 1.1rem;
  }
 
  .add-to-cart {
-     background-color: var(--secondary);
-     color: white;
      border: none;
      padding: 5px 10px;
      border-radius: 4px;
@@ -339,7 +352,7 @@
  }
 
  .add-to-cart:hover {
-     background-color: var(--secondary);
+     background-color: var(--bg-secondary);
  }
 
  .add-items {
@@ -349,8 +362,8 @@
  .add-items:hover {
      opacity: 1;
      box-shadow: none;
-     background-color: rgb(214, 216, 216);
-     border: 1px solid rgb(191, 192, 192);
+     background-color: var(--bg-light);
+     border: 1px solid var(--bg-light);
  }
 
  .add-items-img {
@@ -364,10 +377,9 @@
      display: flex;
      justify-content: center;
      width: 100%;
-     height: 200px;
+     height: 350px;
      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
      border-radius: 0.7rem;
-     background-color: white;
  }
 
  .main-trend-box {
@@ -380,14 +392,18 @@
      height: 30vh;
      margin: 2rem;
      padding: 1rem 1.2rem 1.5rem;
-     background-color: var(--light);
+     background-color: var(--bg-light);
  }
-
+.food-card:hover {
+     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+     transform: scale(1.05);
+     transition: all 0.3s ease;
+ }  
  .food-title {
      font-size: 1.25rem;
      font-weight: 600;
-     color: var(--primary);
-     border-bottom: 3px solid var(--primary);
+     color: var(--bg-primary);
+     border-bottom: 3px solid var(--bg-primary);
 
  }
 
@@ -397,11 +413,10 @@
 
  .food-price {
      font-weight: 500;
-     color: var(--primary);
  }
 
  .food-rating {
-     border: 1px solid var(--primary);
+     border: 1px solid var(--bg-primary);
  }
 
  .para1 {
@@ -410,7 +425,7 @@
  }
 
  b {
-     color: var(--primary);
+     color: var(--bg-primary);
  }
 
  .pic1 {
@@ -421,6 +436,7 @@
      border-radius: 0.5rem;
  }
 
+ 
  .pic2 {
      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
      border-radius: 0.5rem;
@@ -428,22 +444,11 @@
      height: 150px;
  }
 
- /* show page */
- /* .show-card {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      width: 100%;
-      height: 100vh;
-    } */
+ .pic1:hover, .pic2:hover {
+     transform: scale(1.55);
+     transition: all 0.3s ease;
+ }
 
- /* .item-card {
-      width: 50%;
-      margin: 2rem;
-      height: auto;
-      background-color: white;
-      padding: 1rem;
-    } */
  .item-img {
      width: 100%;
      height: 55vh;
@@ -459,13 +464,13 @@
      margin: 0 10px;
  }
 
- .footer {
+ /* FOOTER */
+ .footer-container {
      overflow: hidden;
-     background-color: #FAF7F2;
      margin-top: 2rem;
  }
 
- .home-menu-footer {
+ .footer {
      display: flex;
      justify-content: space-around;
      align-items: center;
@@ -485,7 +490,7 @@
  }
 
  .footer-info i {
-     border: 1px solid #161C2E;
+     border: 1px solid var(--muted-text-color);
      border-radius: 50%;
      padding: 0.3rem;
  }
@@ -494,15 +499,10 @@
      border: none;
  }
 
- .app-last-line {
-     background-color: #FAF7F2;
- }
-
-
  .login-styling {
-     background-image: linear-gradient(#333333,#dd1818);
-     border-radius  :10% 95% 91% 0% / 0% 82% 81% 10% ;
-     box-shadow: 10px 5px 30px rgb(29, 29, 30);
+     background-image: linear-gradient(#333333, #dd1818);
+     border-radius: 10% 95% 91% 0% / 0% 82% 81% 10%;
+     box-shadow: 10px 5px 30px var(--bg-dark);
      height: 100vh;
  }
 
@@ -510,10 +510,10 @@
  /* add order in cart */
 
  .cart-section {
-     background-color: white;
+     background-color: var(--bg-light);
      border-radius: 8px;
      padding: 20px;
-     box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+     box-shadow: 0 2px 15px var(--bg-dark);
  }
 
  .cart-items {
@@ -527,7 +527,7 @@
      justify-content: space-between;
      margin-bottom: 15px;
      padding-bottom: 15px;
-     border-bottom: 1px solid #eee;
+     border-bottom: 1px solid var(--bg-light);
  }
 
  .cart-item-details {
@@ -553,7 +553,7 @@
      width: 25px;
      height: 25px;
      border-radius: 50%;
-     background-color: #f0f0f0;
+     background-color: var(--bg-light);
      border: none;
      cursor: pointer;
      display: flex;
@@ -562,7 +562,7 @@
  }
 
  .cart-summary {
-     border-top: 2px solid var(--secondary);
+     border-top: 2px solid var(--bg-secondary);
      padding-top: 15px;
      margin-top: 15px;
  }
@@ -581,8 +581,8 @@
  .checkout-btn {
      width: 100%;
      padding: 12px;
-     background-color: var(--primary);
-     color: white;
+     background-color: var(--bg-primary);
+     color: var(--bg-light);
      border: none;
      border-radius: 4px;
      font-weight: bold;
@@ -591,7 +591,7 @@
  }
 
  .checkout-btn:hover {
-     background-color: #e55d5d;
+     background-color: var(--bg-secondary);
  }
 
 
@@ -621,7 +621,7 @@
          top: 0;
          width: 200px;
          height: 100%;
-         background-color: var(--dark);
+         background-color: var(--bg-dark);
          transition: right 0.5s ease;
          opacity: 0.9;
      }
@@ -633,7 +633,7 @@
      .home-menu-head-a a {
          display: block;
          font-size: 20px;
-         color: white;
+         color: var(--bg-light);
      }
 
      .home-menu-main-content {

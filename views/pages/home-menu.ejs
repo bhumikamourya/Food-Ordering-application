@@ -1,154 +1,154 @@
 <% layout("/layouts/boilerplate")%>
-    <main class="home-menu-main location-setting ">
-        <div class="home-menu-container1 ">
+    <main class="home-container location-setting ">
+        <div class="menu-card-1">
             <img
-                src="https://cdn.dribbble.com/userupload/32931367/file/original-5d5f1261019ff0f906deeb40cd9a2f33.jpg?resize=1200x750&vertical=center" />
-            <h1 class="home-menu-main-content">Order your <br>favourite food here</h1>
-            <p class="home-menu-main-content-para">Choose from a diverse menu featuring a delectable array of dishes
+                src="https://cdn.dribbble.com/userupload/32931367/file/original-5d5f1261019ff0f906deeb40cd9a2f33.jpg?resize=1200x750&vertical=center" class="mt-5" />
+            <h1 class="menu-card-content light-text">Order your <br>favourite food here</h1>
+            <p class="menu-paragraph muted-text">Choose from a diverse menu featuring a delectable array of dishes
                 crafted with
                 <br>the finest ingredients and culinary expertise.Our mission is to satisfy your cravings and elevate
                 <br>your dining experience, one delicious meal at a time.
             </p>
             <a href="#dishes-section">
-                <button class="view-menu-btn  btn btn-outline-danger">View Menu</button>
+                <button class="view-menu-btn  btn btn-outline-secondary muted-text">View Menu</button>
             </a>
         </div>
-        <div class="home-menu-container2 ">
+        <div class="menu-container-2">
             <section id="menu-section">
-                <h2>Explore our menu</h2>
-                <p>Choose from a diverse menu featuring a delectable array of dishes.Our mission is to satisfy your<br>
+                <h2 class="subheading">Explore our menu</h2>
+                <p class="body-text">Choose from a diverse menu featuring a delectable array of dishes.Our mission is to satisfy your<br>
                     cravings and elevate
                     your dining experience, one delicious meal at a time .</p>
                 <div class="menu-container">
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img src="https://img.freepik.com/premium-photo/indian-food-menu_975022-77.jpg" />Main Courses
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img
                             src="https://tse1.mm.bing.net/th/id/OIP._xb1DZustP4m6Tpx-cLGfAHaHN?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" />Breakfast
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img
                             src="https://i0.wp.com/cookingfromheart.com/wp-content/uploads/2017/12/Ginger-Tea-3.jpg?w=683&ssl=1" />Chai
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img
                             src="https://th.bing.com/th/id/OIP.RNU40oIz9jSFEsH1tbbNFwHaE8?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" />Chinese
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img
                             src="https://tse4.mm.bing.net/th/id/OIP.8y-2lq46YHjUA1C6fl5JFgHaDt?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" />Cocktail
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img src="https://beanmastery.com/wp-content/uploads/2023/10/cafe-latte-1024x574.jpg" />Coffee
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img
                             src="https://tse3.mm.bing.net/th/id/OIP.ECEIVblVFKMEqo-oW_CUDQHaFm?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" />Drinks
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img
                             src="https://agronfoodprocessing.com/wp-content/uploads/2023/06/ASHARAM-ICE-CREAM-BACKGROUND-IMAGE-300x205.png" />Ice
                         cream
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img src="https://wallpapercave.com/wp/wp4289092.jpg" />Itailian
                     </div>
-                    <div class="menu">
+                    <div class="menu body-text">
                         <img src="" />Desserts
                     </div>
                 </div>
             </section>
         </div>
-        <div class=" home-menu-container2">
+        <div class=" menu-container-2">
             <section id="dishes-section">
-                <h2>
+                <h2 class="mb-5 subheading">
                     Top dishes near you
                 </h2>
                 <div class="menu-items">
                     <% for(let listing of allItems) { %>
                         <a href="/home-menu/<%=listing._id%>">
-                            <div class="menu-item">
+                            <div class="menu-item light-color">
                                 <img src="<%= listing.Image %>" class="menu-card-img">
                                 <div class="item-details">
-                                    <div class="item-name">
+                                    <div class="item-name bold subheading">
                                         <%= listing.title %>
                                     </div>
-                                    <div class="item-description">
+                                    <div class="item-description body-text">
                                         <%= listing.Description %>
                                     </div>
                                     <div class="item-footer">
-                                        <i class="item-price"> &#8377;
+                                        <i class="item-price subheading"> &#8377;
                                             <%= listing.Price.toLocaleString("en-IN") %>
                                         </i>
-                                        <button class="add-to-cart btn">Add</button>
+                                        <button class="add-to-cart btn secondary-color light-text">Add</button>
                                     </div>
                                 </div>
                             </div>
                         </a>
                         <% } %>
                             <form method="GET" action="/home-menu/new">
-                                <button class="btn menu-item add-items">
+                                <button class="btn menu-item light-color">
                                     <img src="https://img.icons8.com/?size=100&id=1501&format=png&color=000000"
                                         class="add-items-img">
                                 </button>
                             </form>
             </section>
         </div>
-        <div class=" home-menu-container2 box discount-card ">
+        <div class="menu-container-2 box discount-card  light-color mb-5">
             <img src="https://cdn3d.iconscout.com/3d/premium/thumb/50-percent-discount-9059213-7479286.png">
-            <div class="mt-2">
-                <h3 style="font-weight: 700;">Special Food Order Discount</h3>
+            <div class="mt-5 p-5">
+                <h3 style="font-weight: 700;" class="subheading">Special Food Order Discount</h3>
                 <b>
-                    <h1 style="font-weight: 1000;">50% OFF</h1>
+                    <h1 class="heading mt-3">50% OFF</h1>
                 </b>
-                <h5>Order your favorite meals now and enjoy great savings!</h5>
+                <h5 class="body-text mt-3">Order your favorite meals now and enjoy great savings!</h5>
             </div>
         </div>
 
         <br>
-        <h2>What's <b>trending?</b></h2>
-        <div class="box home-menu-container2 " style="height: 40vh;">
+        <h2 class="mt-5 subheading">What's <b>trending?</b></h2>
+        <div class="box menu-container-2 mb-5" style="height: 40vh;">
             <div class="main-trend-box">
                 <article class="food-card box">
                     <div class="food-info">
-                        <h2 class="food-title">Pepperoni Pizza</h2>
-                        <p class="food-desc">Classic tasty pepperoni with a crispy crust and rich tomato sauce
+                        <h2 class="food-title ">Pepperoni Pizza</h2>
+                        <p class="food-desc body-text">Classic tasty pepperoni with a crispy crust and rich tomato sauce
                             topped with mozzarella cheese.</p>
                         <div class="food-footer location-setting">
-                            <span class="item-price">&#8377;432.03</span>
-                            <span class="food-rating sign-in-btn" aria-label="4.7 out of 5 stars">⭐ 4.7</span>
+                            <span class="item-price body-text">&#8377;432.03</span>
+                            <span class="food-rating nav-btn" aria-label="4.7 out of 5 stars">⭐ 4.7</span>
                         </div>
                     </div>
                 </article>
                 <article class="food-card box">
                     <div class="food-info">
                         <h2 class="food-title ">Avocado Toast</h2>
-                        <p class="food-desc">Smashed ripe avocados on toasted sourdough, drizzled with olive oil
+                        <p class="food-desc body-text">Smashed ripe avocados on toasted sourdough, drizzled with olive oil
                             and sprinkled with chili flakes.</p>
                         <div class="food-footer location-setting">
-                            <span class="item-price">&#8377;723.11</span>
-                            <span class="food-rating sign-in-btn" aria-label="4.5 out of 5 stars">⭐ 4.5</span>
+                            <span class="item-price body-text">&#8377;723.11</span>
+                            <span class="food-rating nav-btn" aria-label="4.5 out of 5 stars">⭐ 4.5</span>
                         </div>
                     </div>
                 </article>
                 <article class="food-card box ">
                     <div class="food-info ">
                         <h2 class="food-title">Sushi Platter</h2>
-                        <p class="food-desc">An assorted platter of fresh sushi including salmon, tuna, and
+                        <p class="food-desc body-text">An assorted platter of fresh sushi including salmon, tuna, and
                             avocado rolls.</p>
                         <div class="food-footer location-setting">
-                            <span class="item-price">&#8377;473</span>
-                            <span class="food-rating sign-in-btn " aria-label="4.9 out of 5 stars">⭐ 4.9</span>
+                            <span class="item-price body-text">&#8377;473</span>
+                            <span class="food-rating nav-btn" aria-label="4.9 out of 5 stars">⭐ 4.9</span>
                         </div>
                     </div>
                 </article>
             </div>
         </div>
         <br>
-        <h2>When in doubt, <b>Order Desi!</b></h2>
-        <div class="box home-menu-container2 " style="height: 600px;">
-            <p class="para1">Too lazy to cook or bored of ghar ka khana?<br>
+        <h2 class=" subheading">When in doubt, <b>Order Desi!</b></h2>
+        <div class="box menu-container-2 " style="height: 600px;">
+            <p class="para1 mt-5 body-text">Too lazy to cook or bored of ghar ka khana?<br>
                 Tired of scrolling through restaurants or stuck on a concall?
                 Whatvever the reason, When In Doubt,Order Desi!<br><br>
                 From <b>Dal Makhni</b> to <b>Amritsari Chole Chawal</b> to <b>Butter Cheichen</b> to
