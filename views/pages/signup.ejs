@@ -13,40 +13,54 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Agbalumo&family=Akronim&family=Bungee+Spice&family=Montserrat:ital,wght@0,300;1,300&family=Rubik+Puddles&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Agbalumo&family=Akronim&family=Bungee+Spice&family=Montserrat:ital,wght@0,300;1,300&family=Rubik+Puddles&display=swap"
+        rel="stylesheet">
 </head>
 
-<body>
-        <div class="row ">
-            <div class="col-6 offset-2 mt-3">
-                <div class="login-container">
-                    <div class="login-form location-setting home-menu-main">
-                        <form class="login-form location-setting home-menu-main">
-                        <h1>Sign Up</h1>
-                        <input placeholder="Your name" type="text" class="login-form-input form-control" required />
-                        <input placeholder="Your email" type="email" class="login-form-input form-control" required />
-                        <input placeholder="Password" type="password" class="login-form-input form-control" required />
-                        <button class="login-form-input mt-4">Create account</button>
-                        <br>
-                        <p><input class="form-check-input mt-0 form-control" type="checkbox" required />&nbsp; By continuing, i agree
-                            to the terms of use & privacy policy.
-                        </p>
-                        </form>
-                    </div>
-                    <div class=" login-create-btn login-create-btn-reverse location-setting home-menu-main">
-                        <h1>Welcome Back!</h1>
-                        <h5>Already have an account?</h5>
-                        <form method="GET" action="/login">
-                        <a href="https://localhost:8080/login">
-                            <button class="btn btn-outline-light p-2">Login</button>
-                        </a>
-                        </form>
-                    </div>
-                </div>
+<body class="overflow-hidden">
+    <div class="row ">
+        <div class="login-body d-flex justify-content-center align-items-center flex-column">
+            <div class="light-text">
+                <h1 class="fw-6 lh-6">Welcome Back!</h1>
+                <h5 class="muted-text">Already have an account?</h5>
+                
+                        <button  id="loginBtn" class="btn btn-outline-light p-2">Login</button>
+            </div>
+            <div class="login-card m-5 p-5">
+                <h1 class="light-text text-center">Sign Up</h1>
+                <form class="mt-3 text-center">
+                    <input placeholder="Your name" type="text" class="m-3 form-control" required />
+                    <input placeholder="Your email" type="email" class="m-3 form-control" required />
+                    <input placeholder="Password" type="password" class="m-3 form-control" required />
+                    <button class="btn btn-success m-3 form-control">Create account</button>
+                    <br>
+                    <p class="muted-text"><input class="mt-4" type="checkbox" required />&nbsp; By
+                        continuing, i agree
+                        to the terms of use & privacy policy.
+                    </p>
+                </form>
             </div>
         </div>
+        <!-- GIF Overlay -->
+        <div id="gifOverlay" class="gif-overlay">
+            <img src="/css/happy-walking.gif" alt="Loading animation" />
+        </div>
+    </div>
 </body>
-
 </html>
+<script>
+    const btn = document.getElementById("loginBtn");
+    const overlay = document.getElementById("gifOverlay");
+
+    btn.addEventListener("click", () => {
+        overlay.style.display = "flex";
+
+        // GIF duration = 1 sec 
+        setTimeout(() => {
+            window.location.href = "/login";
+        }, 1000);
+    });
+</script>
